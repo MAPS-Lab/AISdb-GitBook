@@ -1,5 +1,8 @@
 # AISdb Documentation
 
+> [!IMPORTANT]
+> This repository is archived and no longer receives updates, fixes or releases. It stays available read-only for reference and citation.
+
 AISdb Documentation is the Markdown source for the AISdb user guides and tutorials, published through GitBook at [aisviz.gitbook.io/documentation](https://aisviz.gitbook.io/documentation/). This repository holds the documentation pages, the navigation table of contents, and the image assets behind the guides, and it is the companion documentation project to the [AISdb](https://github.com/MAPS-Lab/AISdb) library. Content tracks release 1.8.0-alpha. The documentation is developed and maintained by the [MAPS Lab](https://mapslab.tech/) at Dalhousie University, continuing work that began under the [MERIDIAN](https://meridian.cs.dal.ca) initiative.
 
 AISdb is an open-source system for storing, processing, analysing, and visualising Automatic Identification System (AIS) vessel-tracking data, built on SQLite and PostgreSQL with a Rust core and a Python interface. These pages walk a reader from a first install through querying, cleaning, enriching, and modelling AIS trajectories.
@@ -36,6 +39,14 @@ Edit the relevant Markdown file, keep the GitBook front matter and the hint or f
 - [AISdb-lite](https://github.com/MAPS-Lab/AISdb-lite) is a lightweight version of AISdb with spatio-temporal capabilities on PostGIS and TigerData.
 - [NOAA-Integrator](https://github.com/MAPS-Lab/NOAA-Integrator) acquires and processes Marine Cadastre AIS data into an AISdb-aligned database.
 - [AISdb-Tutorials](https://github.com/MAPS-Lab/AISdb-Tutorials) holds hands-on Jupyter notebooks that walk through AISdb, from database loading to bathymetry.
+
+## Contributors
+
+AISdb-GitBook is the work of everyone who contributed to it.
+
+<a href="https://github.com/MAPS-Lab/AISdb-GitBook/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=MAPS-Lab/AISdb-GitBook" alt="Avatars of the AISdb-GitBook contributors" />
+</a>
 
 ## Citation
 
