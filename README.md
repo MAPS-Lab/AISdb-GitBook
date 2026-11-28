@@ -32,8 +32,8 @@ The docs QA workflow in `.github/workflows/docs-qa.yml` runs `.github/scripts/do
 ## Related projects
 
 - [AISdb](https://github.com/MAPS-Lab/AISdb) is the open-source database system for storing, retrieving, analyzing, and visualizing AIS data that these pages document
-- [AISdb-lite](https://github.com/MAPS-Lab/AISdb-lite) is the PostGIS and TimescaleDB first variant that ingests all AIS messages into two global hypertables
-- [NOAA-Integrator](https://github.com/MAPS-Lab/NOAA-Integrator) acquires AIS data from NOAA Marine Cadastre and loads it into AISdb-aligned databases
+- AISdb-lite is the PostGIS and TimescaleDB first variant that ingests all AIS messages into two global hypertables. Its repository is private, and its [API reference](https://maps-lab.github.io/AISdb-lite/) is public
+- NOAA-Integrator acquires AIS data from NOAA Marine Cadastre and loads it into AISdb-aligned databases. Its repository is private
 - [AISdb-Tutorials](https://github.com/MAPS-Lab/AISdb-Tutorials) collects notebooks with worked examples for AISdb workflows
 
 ## Contributors

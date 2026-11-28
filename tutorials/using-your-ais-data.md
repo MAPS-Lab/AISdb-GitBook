@@ -277,13 +277,13 @@ That covers the full pipeline for your own AIS files, loading raw messages into 
 
 ## Pipeline for Bulk File Downloads and Database Integration
 
-This section provides an example of downloading and processing multiple files and loading the data into an AISdb-aligned database. The pipeline is packaged as the `noaa-integrator` command-line tool, available in this [GitHub repository](https://github.com/MAPS-Lab/NOAA-Integrator). Each stage is a subcommand; run the stages you need, in order.
+This section provides an example of downloading and processing multiple files and loading the data into an AISdb-aligned database. The pipeline is packaged as the `noaa-integrator` command-line tool of NOAA-Integrator, whose repository is private. Each stage is a subcommand; run the stages you need, in order.
 
 {% stepper %}
 {% step %}
 #### Install the tool
 
-Clone the repository and sync its environment with [uv](https://docs.astral.sh/uv/):
+With access to the private repository, clone it and sync its environment with [uv](https://docs.astral.sh/uv/):
 
 {% code title="install.sh" lineNumbers="true" %}
 ```bash
