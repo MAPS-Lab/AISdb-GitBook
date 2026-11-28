@@ -20,7 +20,7 @@ As illustrated in the figure above, this uniformity removes the diagonal-versus-
 ### Discretize AIS lat/lon points to hexagons using AISdb
 
 {% hint style="warning" %}
-The `aisdb.discretize.h3` module landed after the 1.8.0-alpha release, so it is not in that tag or in the PyPI package. To follow this tutorial, install AISdb from the development branch with `pip install git+https://github.com/MAPS-Lab/AISdb.git` (a Rust toolchain is required to build it).
+The `aisdb.discretize.h3` module landed after the 1.8.0-alpha release, so it is not in that tag or in the PyPI package. To follow this tutorial, install AISdb from the `master` branch with `pip install git+https://github.com/MAPS-Lab/AISdb.git`, which builds from source with the toolchain listed in the [Quick Start](../default-start/quick-start.md).
 {% endhint %}
 
 AISdb's `aisdb.discretize.h3.Discretizer` class wraps the [h3-py](https://uber.github.io/h3-py/) bindings so you can go from a stream of AIS tracks straight to H3 cell IDs, without hand-rolling the lat/lon-to-cell conversion yourself. The code below connects to a PostgreSQL database, queries a bounding box and time window in the Gulf of St. Lawrence, and tags each point in the resulting tracks with its H3 index.
@@ -97,4 +97,4 @@ Refer to the example notebook for the full walkthrough, including the `describe(
 
 ## References
 
-1. [https://www.uber.com/en-CA/blog/h3/](https://www.uber.com/en-CA/blog/h3/)
+1. [https://www.uber.com/CA/en/blog/h3/](https://www.uber.com/CA/en/blog/h3/)

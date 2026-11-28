@@ -7,9 +7,9 @@ description: >-
 
 # 🚤 Vessel Speed
 
-In **AISdb**, the speed of a vessel is calculated using the `aisdb.gis.delta_knots` function, which <mark style="background-color:yellow;">computes the speed over ground (SOG) in knots</mark> between consecutive positions within a given track. This calculation matters for the [denoising encoder](https://aisviz.cs.dal.ca/AISdb/api/aisdb.denoising_encoder.html#aisdb.denoising_encoder.encode_greatcircledistance), which compares a vessel's speed against a set threshold to flag implausible jumps in the data.
+In **AISdb**, the speed of a vessel is calculated using the `aisdb.gis.delta_knots` function, which <mark style="background-color:yellow;">computes the speed over ground (SOG) in knots</mark> between consecutive positions within a given track. This calculation matters for the [denoising encoder](https://maps-lab.github.io/AISdb/api/aisdb.denoising_encoder.html#aisdb.denoising_encoder.encode_greatcircledistance), which compares a vessel's speed against a set threshold to flag implausible jumps in the data.
 
-Vessel speed calculation requires the **distance** the vessel has traveled between two consecutive positions and the **time interval** between them. The distance is computed using the [haversine distance](https://aisviz.cs.dal.ca/AISdb/api/aisdb.gis.html#aisdb.gis.delta_meters) function (`aisdb.gis.delta_meters`), and the time interval comes from [`aisdb.gis.delta_seconds`](https://aisviz.cs.dal.ca/AISdb/api/aisdb.gis.html#aisdb.gis.delta_seconds), which takes the difference between consecutive timestamps in a track's `time` array. The speed is then computed using the formula:
+Vessel speed calculation requires the **distance** the vessel has traveled between two consecutive positions and the **time interval** between them. The distance is computed using the [haversine distance](https://maps-lab.github.io/AISdb/api/aisdb.gis.html#aisdb.gis.delta_meters) function (`aisdb.gis.delta_meters`), and the time interval comes from [`aisdb.gis.delta_seconds`](https://maps-lab.github.io/AISdb/api/aisdb.gis.html#aisdb.gis.delta_seconds), which takes the difference between consecutive timestamps in a track's `time` array. The speed is then computed using the formula:
 
 $$
 Speed(knot) = \frac{Haversine Distance}{Time} \times 1.9438445

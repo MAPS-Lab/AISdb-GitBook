@@ -170,7 +170,7 @@ Please pay close attention to the arguments of `aisdb.decode_msgs`, since they c
   * **Default**: `False`.
 * **`timescaledb`** _(bool, optional)_
   * Set to `True` **only if** using the TimescaleDB extension in your PostgreSQL database, which structures dynamic tables as hypertables instead of the original per-month **B-Tree indexed** tables.
-  * **Default**: `False`. Refer to the [TimescaleDB documentation](https://docs.timescale.com/self-hosted/latest/) for proper setup and usage.
+  * **Default**: `False`. Refer to the [TimescaleDB documentation](https://www.tigerdata.com/docs/deploy/self-hosted) for proper setup and usage.
 {% endtab %}
 {% endtabs %}
 
@@ -196,7 +196,7 @@ for year in range(start_year, end_year + 1):
         print(f'Loading {year}{month:02d}')
         month_start_time = time.time()
 
-        filepaths = aisdb.glob_files(f'/slow-array/Spire/{year}{month:02d}/','.zip')
+        filepaths = aisdb.glob_files(f'/path/to/Spire/{year}{month:02d}/','.zip')
         filepaths = sorted([f for f in filepaths if f'{year}{month:02d}' in f])
         print(f'Number of files: {len(filepaths)}')
 

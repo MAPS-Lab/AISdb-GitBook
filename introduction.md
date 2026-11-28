@@ -29,6 +29,10 @@ layout:
 
 # Introduction
 
+{% hint style="warning" %}
+AISdb and this documentation are archived and no longer receive updates. The pages stay available read-only for reference and citation.
+{% endhint %}
+
 ## Overview
 
 Welcome to [AISdb](https://github.com/MAPS-Lab/AISdb), a comprehensive gateway for [Automatic Identification System (AIS)](https://en.wikipedia.org/wiki/Automatic_identification_system) data use and applications. AISdb is part of the [Making Maritime Informatics Accessible to Everyone (AISViz)](https://github.com/MAPS-Lab) project, developed and maintained by the [MAPS Lab](https://mapslab.tech/) at [Dalhousie University](https://www.dal.ca/) and building on earlier work from the [MERIDIAN](https://meridian.cs.dal.ca/) initiative. It is designed to streamline the collection, processing, and analysis of AIS data, both in live-streaming scenarios and through historical records.
@@ -57,7 +61,7 @@ AISdb includes a Python interface with a Rust core, built through PyO3 and Matur
 
 ### Research support
 
-AISdb is more than just a storage and processing tool. It is a comprehensive platform designed to support research. <mark style="background-color:yellow;">Through a formal partnership with our research initiative</mark> (contact us for more information), academics, industry experts, and researchers can access extensive Canadian AIS data up to 100 km from the Canadian coastline. This dataset spans from January 2012 to the present and is updated monthly. AISdb offers raw and parsed data formats, eliminating preprocessing needs and streamlining AIS-related research.
+AISdb is more than just a storage and processing tool. It is a comprehensive platform designed to support research. <mark style="background-color:yellow;">Through a formal partnership with our research initiative</mark>, academics, industry experts, and researchers can access extensive Canadian AIS data up to 100 km from the Canadian coastline. This dataset begins in January 2012. AISdb offers raw and parsed data formats, eliminating preprocessing needs and streamlining AIS-related research.
 
 The MAPS Lab team is based in the [Modeling and Analytics for Predictive Systems (MAPS)](https://mapslab.tech/) lab in collaboration with the [Maritime Risk and Safety (MARS)](https://www.maritimeriskandsafety.ca/) research group at Dalhousie University. Our team is funded by the [Department of Fisheries and Oceans Canada (DFO)](https://www.dfo-mpo.gc.ca/index-eng.html), and our <mark style="background-color:yellow;">mission revolves around democratizing AIS data use, making it accessible and understandable across multiple sectors, from government and academia to NGOs and the broader public</mark>. In addition, AISViz aims to introduce machine learning applications into AISdb's AIS data handling. This effort seeks to streamline user interactions with AIS data, enhancing the user experience by simplifying data access.
 
@@ -68,18 +72,13 @@ Our commitment goes beyond just providing tools. Through AISViz, we're opening d
 #### Active Members
 
 * **Ruixin Song** is a research assistant in the Computer Science Department at Dalhousie University. She has an M.Sc. in Computer Science and a B.Eng. in Spatial Information and Digital Technology. Her recent work focuses on marine traffic data analysis and physics-inspired models, particularly in relation to biological invasions in the ocean. Her research interests include mobility data mining, graph neural networks, and network flow and optimization problems.
-  * **Contact:** [rsong@dal.ca](mailto:rsong@dal.ca)
 * **Gabriel Spadon** is an Assistant Professor at the Faculty of Computer Science at Dalhousie University, Halifax - NS, Canada. He holds a Ph.D. and an MSc in Computer Science from the University of Sao Paulo, Sao Carlos - SP, Brazil. His research focuses on spatio-temporal analytics, time-series forecasting, and complex network mining, with a deep involvement in data science and engineering, as well as geoinformatics.
-  * **Contact:** [spadon@dal.ca](mailto:spadon@dal.ca)
 * **Ron Pelot** has a Ph.D. in Management Sciences and is a Professor of Industrial Engineering at Dalhousie University. For the last 30 years, he and his team have been working on developing new software tools and analysis methods for maritime traffic safety, coastal zone security, and marine spills. Their research methods include spatial risk analysis, vessel traffic modeling, data processing, pattern analysis, location models for response resource allocation, safety analyses, and cumulative shipping impact studies.
-  * **Contact:** [ronald.pelot@dal.ca](mailto:ronald.pelot@dal.ca)
 
 #### Adjunct Members
 
 * **Vaishnav Vaidheeswaran** is a Master's student in Computer Science at Dalhousie University. He holds a B.Tech in Computer Science and Engineering and has three years of experience as a software engineer in India, working at cutting-edge startups. His ongoing work focuses on incorporating spatial knowledge into trajectory forecasting models to reduce the aleatoric uncertainty arising from stochastic interactions between the vessel and the environment. His research interests include large language models, graph neural networks, and reinforcement learning.
-  * **Contact:** [vaishnav@dal.ca](mailto:vaishnav@dal.ca)
 * **Parth Doshi** is a Bachelor's student in Computer Science at Dalhousie University. His ongoing work focuses on developing a Generative Adversarial Network that generates vessel trajectories through agents, as well as on vessel spoofing detection. His research interests include time-series-based forecasting and inverse reinforcement learning.
-  * **Contact:** [parth.doshi@dal.ca](mailto:parth.doshi@dal.ca)
 
 #### Former Members
 
@@ -91,4 +90,4 @@ Our commitment goes beyond just providing tools. Through AISViz, we're opening d
 
 ## **Contact**
 
-We are passionate about fostering a collaborative and engaged community. We welcome your questions, insights, and feedback as vital components of our continuous improvement and innovation. Should you have any inquiries about AISdb, desire further information on our research, or wish to explore potential collaborations, please don't hesitate to contact us. Staying connected with users and researchers plays a crucial role in shaping the tool's development and ensuring it meets the diverse needs of our growing user base. You can easily contact our team via email or our [GitHub team platform](https://github.com/MAPS-Lab). <mark style="background-color:yellow;">In addition to addressing individual queries, we organize webinars and workshops and present at conferences to share knowledge, gather feedback, and widen our outreach.</mark> Together, let's advance the understanding and utilization of marine data for a brighter, more informed future in ocean research and preservation.
+AISdb and this documentation are archived, so questions, issues and pull requests are no longer handled here. The [MAPS Lab website](https://mapslab.tech/) and the [MAPS-Lab GitHub organization](https://github.com/MAPS-Lab) describe the lab's current work.

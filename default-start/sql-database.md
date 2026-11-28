@@ -84,7 +84,7 @@ For quick reference to data types and detailed explanations of these table entri
 
 ### Custom SQL Queries
 
-In addition to querying the database using the [`DBQuery`](https://aisviz.cs.dal.ca/AISdb/api/aisdb.database.dbqry.html) module, there is an option to customize the query with your own SQL code. The examples below connect directly with `sqlite3`, which works against an SQLite database file. Against PostgreSQL, swap `sqlite3.connect(dbpath)` for `psycopg.connect(...)` (or reuse the connection already opened through `aisdb.PostgresDBConn`) and the same SQL runs unchanged, since both backends share identical table and column names.
+In addition to querying the database using the [`DBQuery`](https://maps-lab.github.io/AISdb/api/aisdb.database.dbqry.html) module, there is an option to customize the query with your own SQL code. The examples below connect directly with `sqlite3`, which works against an SQLite database file. Against PostgreSQL, swap `sqlite3.connect(dbpath)` for `psycopg.connect(...)` (or reuse the connection already opened through `aisdb.PostgresDBConn`) and the same SQL runs unchanged, since both backends share identical table and column names.
 
 Example of listing all the tables in your database:
 
@@ -240,7 +240,7 @@ For more examples, please see the SQL code in [`aisdb_sql/`](https://github.com/
 
 ### Optional TimescaleDB Backend
 
-[TimescaleDB](https://www.timescale.com/) is a PostgreSQL extension for time-series data, and AISdb can use it in place of the plain PostgreSQL table layout described above. It is entirely optional. If your PostgreSQL server has the extension installed, opt in when decoding messages by passing `timescaledb=True` to [`decode_msgs`](quick-start.md):
+[TimescaleDB](https://www.tigerdata.com/) is a PostgreSQL extension for time-series data, and AISdb can use it in place of the plain PostgreSQL table layout described above. It is entirely optional. If your PostgreSQL server has the extension installed, opt in when decoding messages by passing `timescaledb=True` to [`decode_msgs`](quick-start.md):
 
 {% code lineNumbers="true" %}
 ```python
@@ -265,7 +265,7 @@ with PostgresDBConn(
 ```
 {% endcode %}
 
-With `timescaledb=True`, AISdb creates the monthly `ais_{YYYYMM}_dynamic` and `ais_{YYYYMM}_static` tables as [hypertables](https://docs.timescale.com/use-timescale/latest/hypertables/) partitioned on `time` (and space-partitioned on `mmsi`), rather than as plain PostgreSQL tables. This is what lets TimescaleDB spread the ingest and query workload for a large, continuously growing AIS collection across many chunks instead of one ever-larger table. The column layout is identical to the plain PostgreSQL schema, so `DBQuery`, custom SQL, and everything else on this page works the same way regardless of whether TimescaleDB is enabled underneath.
+With `timescaledb=True`, AISdb creates the monthly `ais_{YYYYMM}_dynamic` and `ais_{YYYYMM}_static` tables as [hypertables](https://www.tigerdata.com/docs/learn/hypertables/understand-hypertables) partitioned on `time` (and space-partitioned on `mmsi`), rather than as plain PostgreSQL tables. This is what lets TimescaleDB spread the ingest and query workload for a large, continuously growing AIS collection across many chunks instead of one ever-larger table. The column layout is identical to the plain PostgreSQL schema, so `DBQuery`, custom SQL, and everything else on this page works the same way regardless of whether TimescaleDB is enabled underneath.
 
 `PostgresDBConn` also exposes a few maintenance methods that are aware of the `timescaledb` flag, useful when you are managing indexes or cleaning up a bulk ingest by hand.
 

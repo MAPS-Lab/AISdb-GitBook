@@ -7,7 +7,7 @@ icon: broom
 
 # 🚿 Data Cleaning
 
-A common issue with AIS data is noise, where multiple vessels transmit under the same identifier, receivers pick up corrupted or drifting positions, or a single vessel's track jumps in ways no real ship could follow. AISdb ships a dedicated denoising module, [`aisdb.denoising_encoder`](https://aisviz.cs.dal.ca/AISdb/api/aisdb.denoising_encoder.html), to detect and correct these problems before a track is analyzed or visualized.
+A common issue with AIS data is noise, where multiple vessels transmit under the same identifier, receivers pick up corrupted or drifting positions, or a single vessel's track jumps in ways no real ship could follow. AISdb ships a dedicated denoising module, [`aisdb.denoising_encoder`](https://maps-lab.github.io/AISdb/api/aisdb.denoising_encoder.html), to detect and correct these problems before a track is analyzed or visualized.
 
 The module exposes three functions and one class, each targeting a different kind of noise.
 

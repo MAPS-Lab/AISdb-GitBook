@@ -9,7 +9,7 @@ description: >-
 
 ## Process AIS data with Bathymetric Data <a href="#id-5.-process-ais-data-with-external-data-source" id="id-5.-process-ais-data-with-external-data-source"></a>
 
-Vessel behavior often depends on what's beneath the hull as much as what's around it. A ship hugging the 20-meter contour is behaving very differently from one crossing open ocean, and that context is invisible in AIS data alone. AISdb closes that gap with [`aisdb.webdata.bathymetry.Gebco`](https://aisviz.cs.dal.ca/AISdb/api/aisdb.webdata.bathymetry.html), a class that fetches [GEBCO](https://www.gebco.net/) global bathymetric grids and merges depth values directly onto your track data.
+Vessel behavior often depends on what's beneath the hull as much as what's around it. A ship hugging the 20-meter contour is behaving very differently from one crossing open ocean, and that context is invisible in AIS data alone. AISdb closes that gap with [`aisdb.webdata.bathymetry.Gebco`](https://maps-lab.github.io/AISdb/api/aisdb.webdata.bathymetry.html), a class that fetches [GEBCO](https://www.gebco.net/) global bathymetric grids and merges depth values directly onto your track data.
 
 In the example below, we find every vessel within a 500-kilometer radius of Halifax, Canada, on January 1, 2018, then color each track by the depth of water it traveled through.
 

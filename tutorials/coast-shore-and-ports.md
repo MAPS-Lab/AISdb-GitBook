@@ -54,7 +54,7 @@ Here is what the sample track looks like:
 
 {% tabs %}
 {% tab title="ShoreDist" %}
-The class [`aisdb.webdata.shore_dist.ShoreDist`](https://aisviz.cs.dal.ca/AISdb/api/aisdb.webdata.shore_dist.html#aisdb.webdata.shore_dist.ShoreDist) is used to calculate the nearest distance to shore, using a raster file containing shore distance data. Currently, calling the `get_distance` function in `ShoreDist` will automatically download the shore distance raster file from the AISdb data release on GitHub. The function then merges the tracks in the provided track list, creates a new key, "km\_from\_shore", and stores the shore distance as the value for this key.
+The class [`aisdb.webdata.shore_dist.ShoreDist`](https://maps-lab.github.io/AISdb/api/aisdb.webdata.shore_dist.html#aisdb.webdata.shore_dist.ShoreDist) is used to calculate the nearest distance to shore, using a raster file containing shore distance data. Currently, calling the `get_distance` function in `ShoreDist` will automatically download the shore distance raster file from the AISdb data release on GitHub. The function then merges the tracks in the provided track list, creates a new key, "km\_from\_shore", and stores the shore distance as the value for this key.
 
 {% code lineNumbers="true" %}
 ```python
@@ -100,7 +100,7 @@ with CoastDist(data_dir="./testdata/") as cdist:
 {% endtab %}
 
 {% tab title="PortDist" %}
-Like the distances from the coast and shore, the [`aisdb.webdata.shore_dist.PortDist`](https://aisviz.cs.dal.ca/AISdb/api/aisdb.webdata.shore_dist.html#aisdb.webdata.shore_dist.PortDist) class determines the distance between the track positions and the nearest ports.
+Like the distances from the coast and shore, the [`aisdb.webdata.shore_dist.PortDist`](https://maps-lab.github.io/AISdb/api/aisdb.webdata.shore_dist.html#aisdb.webdata.shore_dist.PortDist) class determines the distance between the track positions and the nearest ports.
 
 {% code lineNumbers="true" %}
 ```python
@@ -126,7 +126,7 @@ with PortDist(data_dir="./testdata/") as pdist:
 ## Fetching a list of ports
 
 {% hint style="warning" %}
-The `aisdb.ports` module landed after the 1.8.0-alpha release, so it is not in that tag or in the PyPI package. To use `WorldPortIndexClient`, install AISdb from the development branch with `pip install git+https://github.com/MAPS-Lab/AISdb.git`. The raster distance classes above work on 1.8.0-alpha as-is.
+The `aisdb.ports` module landed after the 1.8.0-alpha release, so it is not in that tag or in the PyPI package. To use `WorldPortIndexClient`, install AISdb from the `master` branch with `pip install git+https://github.com/MAPS-Lab/AISdb.git`. The raster distance classes above work on 1.8.0-alpha as-is.
 {% endhint %}
 
 `ShoreDist`, `CoastDist`, and `PortDist` all answer the same question from the vessel's side, how far is this point from a raster surface. Sometimes you need the opposite view, a list of the actual ports inside a region so you can label tracks, filter for cargo-capable harbors, or join port metadata onto your AIS data. AISdb exposes this through `aisdb.ports.api.WorldPortIndexClient`, which queries the World Port Index feature service maintained by the National Geospatial-Intelligence Agency and returns the result as a pandas DataFrame.

@@ -43,7 +43,7 @@ pip install aisdb
 {% endtabs %}
 
 {% hint style="info" %}
-PyPI carries the latest stable line of AISdb. The 1.8.0-alpha release that this documentation targets is published on [GitHub](https://github.com/MAPS-Lab/AISdb/releases/tag/1.8.0-alpha) and installs from source. If you need the features introduced in 1.8.0-alpha, such as weather integration, NOAA CSV ingestion, and TimescaleDB support, follow the [Compile AISdb](/broken/pages/kEZqZ6cULQ3RW0d0Hl4a) guide or run `pip install git+https://github.com/MAPS-Lab/AISdb.git` with a Rust toolchain installed. The core workflow shown in this guide works the same on both.
+PyPI carries AISdb 1.7.2, the last release published there. The 1.8.0-alpha release that this documentation targets is published on [GitHub](https://github.com/MAPS-Lab/AISdb/releases/tag/1.8.0-alpha) and installs from source. If you need the features introduced in 1.8.0-alpha, such as weather integration, NOAA CSV ingestion, and TimescaleDB support, build it from source as described under Development Installation below. The core workflow shown in this guide works the same on both.
 {% endhint %}
 
 You can test your installation by running the following commands:
@@ -64,7 +64,7 @@ The Python code in the rest of this document can be run in the Python environmen
 
 #### Development Installation
 
-To use _<mark style="background-color:red;">nightly builds</mark>_ <mark style="background-color:red;">**(not mandatory)**</mark>, you can install AISdb from source:
+To use the 1.8.0-alpha release or the final `master` branch <mark style="background-color:red;">**(not mandatory)**</mark>, you can install AISdb from source:
 
 <pre class="language-bash" data-line-numbers><code class="lang-bash"><strong>source .venv/bin/activate  # On Windows use `.venv\Scripts\activate`
 </strong>
@@ -84,7 +84,9 @@ To use _<mark style="background-color:red;">nightly builds</mark>_ <mark style="
 </strong>maturin develop --release --extras=test,docs
 </code></pre>
 
-Alternatively, you can use _<mark style="background-color:red;">nightly builds</mark>_ <mark style="background-color:red;">**(not mandatory)**</mark> on **Google Colab** as follows:
+The build also compiles the WebAssembly map client, so it needs the `wasm32-unknown-unknown` Rust target, `wasm-pack`, and Node.js with npm next to Rust and Maturin. Run `git checkout 1.8.0-alpha` after cloning to build the release itself rather than the final `master` branch.
+
+Alternatively, you can build AISdb from source <mark style="background-color:red;">**(not mandatory)**</mark> on **Google Colab** as follows:
 
 <pre class="language-python" data-title="colab_setup.py" data-line-numbers><code class="lang-python"><strong>import os
 </strong># Clone the AISdb repository from GitHub
@@ -109,7 +111,7 @@ Alternatively, you can use _<mark style="background-color:red;">nightly builds</
 
 ### Database Handling
 
-AISdb supports SQLite and PostgreSQL databases. When using PostgreSQL, [TimescaleDB](https://www.timescale.com/) is an optional extension that AISdb can take advantage of for its automatic partitioning and compression of time-series data. It is not required (PostgreSQL alone works fine), but for large ingests it is worth setting up. `decode_msgs()` exposes a `timescaledb` argument (default `False`) that switches on the TimescaleDB-aware table schema when inserting data. If you want to enable it, follow these steps first.
+AISdb supports SQLite and PostgreSQL databases. When using PostgreSQL, [TimescaleDB](https://www.tigerdata.com/) is an optional extension that AISdb can take advantage of for its automatic partitioning and compression of time-series data. It is not required (PostgreSQL alone works fine), but for large ingests it is worth setting up. `decode_msgs()` exposes a `timescaledb` argument (default `False`) that switches on the TimescaleDB-aware table schema when inserting data. If you want to enable it, follow these steps first.
 
 {% stepper %}
 {% step %}
@@ -178,7 +180,7 @@ If you want to create <mark style="background-color:yellow;">your database using
 
 ### Querying the Database
 
-Parameters for the database query can be defined using [`aisdb.database.dbqry.DBQuery`](https://aisviz.cs.dal.ca/AISdb/api/aisdb.database.dbqry.html#module-aisdb.database.dbqry). Iterate over rows returned from the database for each vessel with [`aisdb.database.dbqry.DBQuery.gen_qry()`](https://aisviz.cs.dal.ca/AISdb/api/aisdb.database.dbqry.html#module-aisdb.database.dbqry). Convert the results into a generator yielding dictionaries with NumPy arrays describing position vectors, _e.g._, lon, lat, and time, using [`aisdb.track_gen.TrackGen()`](https://aisviz.cs.dal.ca/AISdb/api/aisdb.track_gen.html#aisdb.track_gen.TrackGen).
+Parameters for the database query can be defined using [`aisdb.database.dbqry.DBQuery`](https://maps-lab.github.io/AISdb/api/aisdb.database.dbqry.html#module-aisdb.database.dbqry). Iterate over rows returned from the database for each vessel with [`aisdb.database.dbqry.DBQuery.gen_qry()`](https://maps-lab.github.io/AISdb/api/aisdb.database.dbqry.html#module-aisdb.database.dbqry). Convert the results into a generator yielding dictionaries with NumPy arrays describing position vectors, _e.g._, lon, lat, and time, using [`aisdb.track_gen.TrackGen()`](https://maps-lab.github.io/AISdb/api/aisdb.track_gen.html#aisdb.track_gen.TrackGen).
 
 The following query will return vessel trajectories from a given 1-hour time window:
 
@@ -236,7 +238,7 @@ with aisdb.SQLiteDBConn(dbpath=dbpath) as dbconn:
 <strong>    print(ais_data[key])
 </strong></code></pre>
 
-A specific region can be queried for AIS data using [`aisdb.gis.Domain`](https://aisviz.cs.dal.ca/AISdb/api/aisdb.gis.html#aisdb.gis.Domain) or one of its sub-classes to define a collection of `shapely` polygon features. For this example, the domain contains a single bounding box polygon derived from a longitude/latitude coordinate pair and radial distance specified in meters. If multiple features are included in the domain object, the domain boundaries will encompass the convex hull of all features.
+A specific region can be queried for AIS data using [`aisdb.gis.Domain`](https://maps-lab.github.io/AISdb/api/aisdb.gis.html#aisdb.gis.Domain) or one of its sub-classes to define a collection of `shapely` polygon features. For this example, the domain contains a single bounding box polygon derived from a longitude/latitude coordinate pair and radial distance specified in meters. If multiple features are included in the domain object, the domain boundaries will encompass the convex hull of all features.
 
 <pre class="language-python" data-line-numbers><code class="lang-python"><strong># a circle with a 100km radius around the location point
 </strong>domain = aisdb.DomainFromPoints(points=[(-69.34, 41.55)], radial_distances=[100000])
@@ -257,7 +259,7 @@ with aisdb.SQLiteDBConn(dbpath=dbpath) as dbconn:
 <strong>    print(ais_data[key])
 </strong></code></pre>
 
-Additional query callbacks for filtering by region, timeframe, identifier, etc., can be found in [`aisdb.database.sql_query_strings`](https://aisviz.cs.dal.ca/AISdb/api/aisdb.database.sql_query_strings.html) and [`aisdb.database.sqlfcn_callbacks`](https://aisviz.cs.dal.ca/AISdb/api/aisdb.database.sqlfcn_callbacks.html).
+Additional query callbacks for filtering by region, timeframe, identifier, etc., can be found in [`aisdb.database.sql_query_strings`](https://maps-lab.github.io/AISdb/api/aisdb.database.sql_query_strings.html) and [`aisdb.database.sqlfcn_callbacks`](https://maps-lab.github.io/AISdb/api/aisdb.database.sqlfcn_callbacks.html).
 
 ### Processing
 
@@ -293,7 +295,7 @@ with aisdb.SQLiteDBConn(dbpath=dbpath) as dbconn:
 
 A common problem with <mark style="background-color:purple;">**AIS data is noise**</mark>, where multiple vessels might broadcast using the same identifier (sometimes simultaneously). AISdb denoises this data in three steps.
 
-First, <mark style="background-color:yellow;">denoising with the encoder</mark>. The [`aisdb.denoising_encoder.encode_greatcircledistance()`](https://aisviz.cs.dal.ca/AISdb/api/aisdb.denoising_encoder.html#aisdb.denoising_encoder.encode_greatcircledistance) function checks the approximate distance between each vessel's position. It separates vectors where a vessel couldn't reasonably travel using the most direct path, such as when the implied speed exceeds 50 knots.
+First, <mark style="background-color:yellow;">denoising with the encoder</mark>. The [`aisdb.denoising_encoder.encode_greatcircledistance()`](https://maps-lab.github.io/AISdb/api/aisdb.denoising_encoder.html#aisdb.denoising_encoder.encode_greatcircledistance) function checks the approximate distance between each vessel's position. It separates vectors where a vessel couldn't reasonably travel using the most direct path, such as when the implied speed exceeds 50 knots.
 
 Second, distance and speed thresholds. These thresholds limit the maximum distance or time between messages that can be considered continuous.
 
@@ -339,7 +341,7 @@ Building on the above processing pipeline, the resulting cleaned trajectories ca
 </strong>tracks_interp = aisdb.interp_time(tracks_filtered, step=timedelta(minutes=15))
 </code></pre>
 
-Additional processing functions can be found in the [`aisdb.track_gen`](https://aisviz.cs.dal.ca/AISdb/api/aisdb.track_gen.html) module.
+Additional processing functions can be found in the [`aisdb.track_gen`](https://maps-lab.github.io/AISdb/api/aisdb.track_gen.html) module.
 
 #### Exporting as CSV
 
@@ -354,7 +356,7 @@ AISdb supports integrating external data sources such as bathymetric charts and 
 
 #### Bathymetric charts
 
-To determine the approximate ocean depth at each vessel position, the [`aisdb.webdata.bathymetry`](https://aisviz.cs.dal.ca/AISdb/api/aisdb.webdata.bathymetry.html) module can be used.
+To determine the approximate ocean depth at each vessel position, the [`aisdb.webdata.bathymetry`](https://maps-lab.github.io/AISdb/api/aisdb.webdata.bathymetry.html) module can be used.
 
 <pre class="language-python" data-line-numbers><code class="lang-python"><strong>import os
 </strong>import aisdb
@@ -368,13 +370,13 @@ To determine the approximate ocean depth at each vessel position, the [`aisdb.we
 </strong>bathy = aisdb.webdata.bathymetry.Gebco(data_dir=data_dir)
 </code></pre>
 
-Once the data has been downloaded, the [`Gebco()`](https://aisviz.cs.dal.ca/AISdb/api/aisdb.webdata.bathymetry.html) class may be used to append bathymetric data to tracks in the context of a [`TrackGen()`](https://aisviz.cs.dal.ca/AISdb/api/aisdb.track_gen.html#aisdb.track_gen.TrackGen) processing pipeline like the processing functions described above.
+Once the data has been downloaded, the [`Gebco()`](https://maps-lab.github.io/AISdb/api/aisdb.webdata.bathymetry.html) class may be used to append bathymetric data to tracks in the context of a [`TrackGen()`](https://maps-lab.github.io/AISdb/api/aisdb.track_gen.html#aisdb.track_gen.TrackGen) processing pipeline like the processing functions described above.
 
 <pre class="language-python" data-line-numbers><code class="lang-python"><strong>tracks = aisdb.TrackGen(qry.gen_qry(), decimate=False)
 </strong>tracks_bathymetry = bathy.merge_tracks(tracks) # merge tracks with bathymetry data
 </code></pre>
 
-Also, see [`aisdb.webdata.shore_dist.ShoreDist`](https://aisviz.cs.dal.ca/AISdb/api/aisdb.webdata.shore_dist.html) for determining the approximate nearest distance to shore from vessel positions.
+Also, see [`aisdb.webdata.shore_dist.ShoreDist`](https://maps-lab.github.io/AISdb/api/aisdb.webdata.shore_dist.html) for determining the approximate nearest distance to shore from vessel positions.
 
 #### Rasters
 
@@ -392,7 +394,7 @@ Similarly, arbitrary coordinate-gridded raster data may be appended to vessel tr
 
 ### Visualization
 
-AIS data from the database may be overlaid on a map such as the one shown below using the [`aisdb.web_interface.visualize()`](https://aisviz.cs.dal.ca/AISdb/api/aisdb.web_interface.html#aisdb.web_interface.visualize) function. This function accepts a generator of track dictionaries such as those output by [`aisdb.track_gen.TrackGen()`](https://aisviz.cs.dal.ca/AISdb/api/aisdb.track_gen.html#aisdb.track_gen.TrackGen).
+AIS data from the database may be overlaid on a map such as the one shown below using the [`aisdb.web_interface.visualize()`](https://maps-lab.github.io/AISdb/api/aisdb.web_interface.html#aisdb.web_interface.visualize) function. This function accepts a generator of track dictionaries such as those output by [`aisdb.track_gen.TrackGen()`](https://maps-lab.github.io/AISdb/api/aisdb.track_gen.html#aisdb.track_gen.TrackGen).
 
 <pre class="language-python" data-line-numbers><code class="lang-python"><strong>from datetime import datetime, timedelta
 </strong>import aisdb

@@ -14,9 +14,9 @@ To work with the runnable notebook directly, see [weather.ipynb](https://github.
 
 ## Prerequisites
 
-You'll need a free Copernicus CDS account to access ERA5 data, obtained through [ECMWF sign-up](https://accounts.ecmwf.int/auth/realms/ecmwf/login-actions/registration?client_id=cds\&tab_id=sBIo0pbduZ8), and a working AISdb install. See the [installation guide](../default-start/quick-start.md#python-environment-and-installation) if you haven't set that up yet.
+You'll need a free Copernicus CDS account to access ERA5 data, obtained through [Copernicus Climate Data Store](https://cds.climate.copernicus.eu/), and a working AISdb install. See the [installation guide](../default-start/quick-start.md#python-environment-and-installation) if you haven't set that up yet.
 
-`WeatherDataStore` reads GRIB files through `cfgrib`/`xarray`, and downloading from CDS goes through `cdsapi`. Both are regular dependencies of AISdb's weather module, so a standard `pip install aisdb` covers them.
+`WeatherDataStore` reads GRIB files through `cfgrib`/`xarray`, and downloading from CDS goes through `cdsapi`. Both are regular dependencies of AISdb's weather module, which ships from release 1.8.0-alpha onward, so installing that release as the installation guide describes covers them.
 
 ## How it fits together
 
@@ -105,10 +105,10 @@ weather_data_store = WeatherDataStore(
 )
 ```
 
-`10u` and `10v` are the [10 metre U wind component](https://apps.ecmwf.int/codes/grib/param-db/165) and [10 metre V wind component](https://apps.ecmwf.int/codes/grib/param-db/166), respectively.
+`10u` and `10v` are the [10 metre U wind component](https://codes.ecmwf.int/grib/param-db/165) and [10 metre V wind component](https://codes.ecmwf.int/grib/param-db/166), respectively.
 
 {% hint style="info" %}
-The development branch of AISdb extends `WeatherDataStore` with a `download_from_cds=True` flag and an `area` keyword (`[xmin, xmax, ymin, ymax]` in degrees), which request exactly the region you need from CDS instead of relying on pre-downloaded files. If you installed from the `master` branch rather than the 1.8.0-alpha release, that shortcut is available. CDS requests queue server-side and can take a while, so for repeated runs it is still faster to download once and reuse the files.
+The `master` branch of AISdb extends `WeatherDataStore` with a `download_from_cds=True` flag and an `area` keyword (`[xmin, xmax, ymin, ymax]` in degrees), which request exactly the region you need from CDS instead of relying on pre-downloaded files. If you installed from the `master` branch rather than the 1.8.0-alpha release, that shortcut is available. CDS requests queue server-side and can take a while, so for repeated runs it is still faster to download once and reuse the files.
 {% endhint %}
 {% endstep %}
 

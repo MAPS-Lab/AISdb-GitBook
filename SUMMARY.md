@@ -41,7 +41,7 @@
 
 ## Keep Exploring
 
-* [ReadTheDocs](https://aisviz.cs.dal.ca/AISdb/)
+* [API Reference](https://maps-lab.github.io/AISdb/)
 * [MARS Group](https://www.maritimeriskandsafety.ca/)
 * [MAPS Lab](https://mapslab.tech/)
 * [MERIDIAN](https://meridian.cs.dal.ca/)

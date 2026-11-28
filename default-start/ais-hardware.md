@@ -28,11 +28,7 @@ layout:
 
 # 📡 AIS Hardware
 
-In addition to utilizing [AIS data provided by Spire](https://spire.com/maritime/?utm_term=spire%20ais%20data\&utm_campaign=Maritime+-+Search+-+Exact\&utm_source=adwords\&utm_medium=ppc\&hsa_acc=4934961383\&hsa_cam=20888450362\&hsa_grp=155753134974\&hsa_ad=685453945378\&hsa_src=g\&hsa_tgt=kwd-922295538895\&hsa_kw=spire%20ais%20data\&hsa_mt=e\&hsa_net=adwords\&hsa_ver=3\&gad_source=1\&gclid=CjwKCAjw74e1BhBnEiwAbqOAjHJkT1RTcEZGEybUWVkwfv9MYvm6ZO-6JOT7diQdXleleG9dHmal1BoCKzcQAvD_BwE) for the Canadian coasts, you can install AIS receiver hardware to capture AIS data directly. The received data can be processed and stored in databases, which can then be used with AISdb. This approach offers additional data sources and allows you to collect and process your own data (as illustrated in the pipeline below). Doing so lets you customize your data collection efforts to meet specific needs and seamlessly integrate the data with AISdb for enhanced analysis and application. At the same time, you can share the data you collect with others.
-
-
-
-<figure><img src="https://lh7-rt.googleusercontent.com/slidesz/AGV_vUc6fT3v7BQAiIdFK5InU7VePIbcbiTnRe8xdhnaEyUeJLVPa3eYSrhZH4haXSSalom--oIA8nhXaJLWlgE2pihRVQPzJkyr-4caNB5AiIH5t-6_vMYvtBnd3FthBkpz5JPuuP5sPCMAI5B8eg9Yg5yVNbqfWDiQpH-AOKTHGR44HXIE-Y3H1Ss=s2048?key=y5AqRm_P3gRqgeTbBf2ndA" alt="" width="563"><figcaption><p>Pipeline for capturing and sharing your own AIS data with a VHF Antenna and AISdb.</p></figcaption></figure>
+In addition to utilizing [AIS data provided by Spire](https://spire.com/maritime/) for the Canadian coasts, you can install AIS receiver hardware to capture AIS data directly. The received data can be processed and stored in databases, which can then be used with AISdb. This approach offers additional data sources and allows you to collect and process your own data. Doing so lets you customize your data collection efforts to meet specific needs and seamlessly integrate the data with AISdb for enhanced analysis and application. At the same time, you can share the data you collect with others.
 
 ## Requirements
 

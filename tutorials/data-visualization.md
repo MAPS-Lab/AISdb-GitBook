@@ -11,7 +11,7 @@ This tutorial covers the visualization options available for vessel trajectories
 
 ## Internal visualization
 
-**AISdb** provides an integrated data visualization feature through the [`aisdb.web_interface.visualize`](https://aisviz.cs.dal.ca/AISdb/api/aisdb.web_interface.html#aisdb.web_interface.visualize) module, which allows users to generate interactive maps displaying vessel tracks. This built-in tool is designed for simplicity and ease of use, offering customizable visualizations directly from AIS data without requiring extensive setup.&#x20;
+**AISdb** provides an integrated data visualization feature through the [`aisdb.web_interface.visualize`](https://maps-lab.github.io/AISdb/api/aisdb.web_interface.html#aisdb.web_interface.visualize) module, which allows users to generate interactive maps displaying vessel tracks. This built-in tool is designed for simplicity and ease of use, offering customizable visualizations directly from AIS data without requiring extensive setup.&#x20;
 
 Here is an example of using the web interface module to show queried data with colors. To display vessel tracks in a single color:
 
